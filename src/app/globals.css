@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4ead3;
+  --ink: #241d13;
+  --ink-soft: #3d352a;
+  --muted: #6b5f4d;
+  --rule: #cabf9f;
+  --dot: #b9ac89;
+  --accent: #8a3324;
+  --gold: #c0902c;
+  --bg: #211c15;
+}
+
+@theme inline {
+  --font-baskerville: var(--font-baskerville);
+  --font-playfair: var(--font-playfair);
+  --font-elite: var(--font-elite);
+  --font-nameplate: var(--font-nameplate);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-baskerville), Georgia, serif;
+  background-image: radial-gradient(
+    circle at 20% 10%,
+    rgba(255, 255, 255, 0.03),
+    transparent 60%
+  );
+}
+
+/* ---------- interactive bits ---------- */
+/* strip native <button> chrome so switchers render as plain newspaper text */
+.btn-reset {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.btn-reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.nav-link {
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.rec-link {
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.rec-link:hover {
+  color: var(--accent) !important;
+}
+
+.rec-arrow {
+  cursor: pointer;
+  font-family: var(--font-elite), monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.rec-arrow:hover {
+  color: var(--gold) !important;
+}
+
+.issue-card {
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.issue-card:hover {
+  transform: translateY(-2px);
+}
+.issue-card:hover h4,
+.issue-card:hover .issue-head {
+  color: var(--accent);
+}
+
+.contact-card {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.contact-card:hover {
+  background: rgba(138, 51, 36, 0.06);
+  transform: translateY(-2px);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .record-sheet {
+    padding: 26px 22px 34px !important;
+  }
+  .front-grid,
+  .feature-grid {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+  }
+  .bio-cols {
+    column-count: 1 !important;
+  }
+  .issue-grid,
+  .works-grid,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .issue-grid > *,
+  .works-grid > * {
+    padding: 20px 0 !important;
+    border-left: none !important;
+    border-top: 1px solid var(--rule) !important;
+  }
+  .toolkit-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .toolkit-grid > * {
+    padding: 16px !important;
+    border-left: none !important;
+  }
+  .ledger-row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .toolkit-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
